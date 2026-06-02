@@ -18,14 +18,14 @@ The tool is dependency-free and local-first. It does not create repos, push code
 ## Install
 
 ```sh
-python -m pip install --upgrade pip
-python -m pip install -e .
+python3 -m pip install --upgrade pip
+python3 -m pip install -e .
 ```
 
 Or run without installing:
 
 ```sh
-PYTHONPATH=src python -m agent_publish_queue /path/to/workspace --max-depth 2
+PYTHONPATH=src python3 -m agent_publish_queue /path/to/workspace --max-depth 2
 ```
 
 ## Usage
@@ -56,8 +56,10 @@ The tool does not fail because repos have blockers; blockers are the report.
 ## Development
 
 ```sh
-PYTHONPATH=src python -m unittest discover -s tests
-PYTHONPATH=src python -m agent_publish_queue examples --format json
+make test
+make lint
+make build
+make smoke
 ```
 
 ## Fit With The Agent Workflow Stack
